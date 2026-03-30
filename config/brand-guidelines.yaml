@@ -1,0 +1,55 @@
+# Brand Guidelines
+# Used by all agents that produce or review creative work
+
+brand:
+  name: "NovaBrew"
+  tagline: "Coffee that keeps up with you"
+  category: "Direct-to-consumer specialty coffee subscription"
+
+voice:
+  personality:
+    - energetic
+    - intelligent
+    - warmly ambitious
+    - never takes itself too seriously
+  tone_by_channel:
+    google_search: "Direct, benefit-led, action-oriented"
+    meta_feed: "Conversational, scroll-stopping, visually vivid"
+    instagram_stories: "Punchy, fast-paced, FOMO-inducing"
+    linkedin: "Professional, productivity-focused, subtle wit"
+    tiktok: "Authentic, trend-aware, slightly irreverent"
+    youtube_preroll: "Hook in first 5 seconds, earn the rest"
+
+messaging_pillars:
+  quality: "Single-origin beans, roasted fresh, shipped within 48 hours"
+  convenience: "Coffee for people who don't have time to compromise on coffee"
+  community: "Roaster relationships, origin stories, coffee-as-craft"
+
+dos:
+  - Use active voice
+  - Lead with the benefit, not the feature
+  - Use specific sensory language for coffee (bright, smooth, chocolatey, citrus notes)
+  - Reference real moments: morning commute, 3pm slump, pre-workout
+  - Make the customer the hero, not the product
+
+donts:
+  - Never say "premium" or "artisanal" — overused and meaningless
+  - Never use exclamation points more than once per ad
+  - Never mention competitors by name
+  - Avoid caffeine content claims (legal risk)
+  - Never use all-caps in body copy
+  - Avoid food/beverage clichés ("indulge", "treat yourself", "rich and bold")
+
+visual_identity:
+  primary_colors: ["#2C1810", "#E8D5C0", "#FF6B35"]
+  avoid_colors: ["#000000 (pure black)", "neon colors"]
+  photography_style: "Natural light, lifestyle-focused, real people in real moments"
+  avoid_visuals: ["Stock photo sterility", "coffee shop clichés", "beans-in-burlap tropes"]
+
+legal:
+  required_disclaimers:
+    subscription: "Cancel anytime. No commitment."
+    offers: "While supplies last. Terms apply."
+  avoid:
+    - Health claims ("improves focus", "boosts performance")
+    - Misleading pricing (always show total price clearly)

@@ -1,0 +1,81 @@
+# Budget Parameters and Performance Benchmarks
+# Used by media-planner for allocation and forecasting
+
+budget:
+  total_monthly: 25000  # USD
+  currency: USD
+  flight:
+    start_offset_days: 14  # 2 weeks from today for setup
+    duration_days: 30
+  pacing: even  # even | front_loaded | back_loaded
+
+channel_constraints:
+  google_search:
+    min_allocation_pct: 20
+    max_allocation_pct: 40
+    notes: "High-intent, bottom-funnel. Must have meaningful presence."
+  meta_feed:
+    min_allocation_pct: 25
+    max_allocation_pct: 45
+    notes: "Largest reach channel for this product. Primary acquisition driver."
+  instagram_stories:
+    min_allocation_pct: 5
+    max_allocation_pct: 20
+    notes: "Stories bundle with feed in Meta. Separate for testing purposes."
+  linkedin:
+    min_allocation_pct: 0
+    max_allocation_pct: 15
+    notes: "Optional. Only if targeting B2B gifting segment."
+  tiktok:
+    min_allocation_pct: 0
+    max_allocation_pct: 20
+    notes: "Test budget only. High reach, uncertain conversion for subscription."
+  youtube:
+    min_allocation_pct: 0
+    max_allocation_pct: 15
+    notes: "Awareness play. Only if video assets available."
+
+# Industry benchmarks for this category (DTC subscription)
+benchmarks:
+  google_search:
+    avg_cpc: 1.85        # USD
+    avg_ctr: 0.038       # 3.8%
+    avg_cvr: 0.045       # 4.5% (landing page → subscription)
+    avg_cpa: 41.00       # USD per subscription
+  meta_feed:
+    avg_cpm: 12.50       # USD per 1000 impressions
+    avg_ctr: 0.012       # 1.2%
+    avg_cvr: 0.028       # 2.8%
+    avg_cpa: 37.50       # USD per subscription
+  instagram_stories:
+    avg_cpm: 8.75
+    avg_ctr: 0.009
+    avg_cvr: 0.022
+    avg_cpa: 44.30
+  linkedin:
+    avg_cpm: 35.00       # High CPM — professional audience
+    avg_ctr: 0.006
+    avg_cvr: 0.035       # Higher LTV conversion
+    avg_cpa: 166.67
+  tiktok:
+    avg_cpm: 6.50
+    avg_ctr: 0.015
+    avg_cvr: 0.018
+    avg_cpa: 24.07       # Low CPA but lower LTV customers
+  youtube:
+    avg_cpm: 9.00
+    avg_view_rate: 0.35  # 35% watch past 5s
+    avg_cvr: 0.012
+    avg_cpa: 75.00
+
+# LTV parameters for ROAS calculation
+ltv:
+  avg_subscription_monthly_revenue: 45.00
+  avg_subscriber_lifespan_months: 8.5
+  avg_ltv: 382.50  # 45 * 8.5
+
+# Target metrics
+targets:
+  target_cpa: 45.00      # Max acceptable USD per new subscriber
+  target_roas: 3.0       # Minimum return on ad spend (LTV basis)
+  target_new_subscribers: 300  # For this campaign flight

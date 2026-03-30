@@ -1,0 +1,85 @@
+# Ad Channel Specifications
+# Character limits, format requirements, and placement types per channel
+# Agents must check these before writing copy
+
+channels:
+  google_search:
+    placements:
+      - name: responsive_search_ad
+        headlines:
+          count: "3-15"
+          max_chars: 30
+          note: "Google mixes and matches — write at least 8 for full coverage"
+        descriptions:
+          count: "2-4"
+          max_chars: 90
+        display_url_path: "max 15 chars each, 2 paths"
+    notes: "Pin headlines 1-2 for consistency. Include keywords naturally. Focus on intent-match."
+
+  meta_feed:
+    placements:
+      - name: facebook_feed
+        headline:
+          max_chars: 40
+          note: "Shows below image/video"
+        primary_text:
+          max_chars: 125
+          note: "Text above creative; 3 lines shown before More"
+        description:
+          max_chars: 30
+          note: "Optional; shows below headline"
+      - name: instagram_feed
+        primary_text:
+          max_chars: 125
+        headline:
+          max_chars: 40
+    creative_formats: ["single_image", "carousel", "video"]
+    aspect_ratios: ["1:1 (1080x1080)", "4:5 (1080x1350)", "1.91:1 (1200x628)"]
+    notes: "Primary text is most important — front-load the hook. Video: hook in first 3 seconds."
+
+  instagram_stories:
+    placements:
+      - name: stories
+        text_overlay:
+          max_chars: 90
+          note: "Keep to top/bottom 14% of screen — avoid safe zone center"
+        headline:
+          max_chars: 40
+    aspect_ratio: "9:16 (1080x1920)"
+    duration: "Static: 5s. Video: max 15s."
+    notes: "Swipe-up CTA. Fast pace. Text should be large and legible at mobile size."
+
+  linkedin:
+    placements:
+      - name: single_image_ad
+        headline:
+          max_chars: 70
+        introductory_text:
+          max_chars: 150
+          note: "Body copy above the creative"
+        description:
+          max_chars: 70
+    targeting_note: "Job title and seniority targeting available. B2B tone performs better."
+    notes: "LinkedIn CPMs are highest — focus on high-intent, high-LTV segments here."
+
+  tiktok:
+    placements:
+      - name: in_feed_ad
+        text_overlay:
+          max_chars: 100
+          note: "Caption overlay on video"
+        cta_button:
+          options: ["Shop Now", "Learn More", "Sign Up", "Subscribe", "Get Offer"]
+    format: "Video only. 9:16. 15-60 seconds."
+    notes: "Hook in first 1-2 seconds. Native-feeling content outperforms polished ads. Use trending audio where possible."
+
+  youtube:
+    placements:
+      - name: skippable_in_stream
+        companion_banner:
+          headline: max_chars: 25
+        note: "First 5 seconds must hook — viewer skips after. Mention brand in first 5s."
+      - name: bumper_ad
+        duration: "6 seconds non-skippable"
+        note: "One message only. High frequency awareness play."
+    notes: "Video production quality matters more here than other channels. Strong audio hook essential."

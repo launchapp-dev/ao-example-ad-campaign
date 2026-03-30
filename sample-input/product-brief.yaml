@@ -1,0 +1,85 @@
+# Product Brief — NovaBrew Coffee Subscription
+# This is the input file for a campaign run. Edit this to generate campaigns for different products.
+
+brand:
+  name: "NovaBrew"
+  tagline: "Coffee that keeps up with you"
+  website: "https://novabrew.co"
+  founded: 2021
+  category: "DTC specialty coffee subscription"
+
+product:
+  name: "NovaBrew Monthly Subscription"
+  description: >
+    A personalized specialty coffee subscription that delivers freshly roasted single-origin
+    beans to your door every 2 weeks. Subscribers complete a taste profile quiz, and NovaBrew's
+    sourcing team curates beans from specific farms and cooperatives to match their preferences.
+    Each shipment includes a card with the farm's story, the roast date, and brewing tips.
+  price:
+    starter: 24.00
+    standard: 38.00
+    premium: 55.00
+    currency: USD
+    billing: monthly
+    note: "Price per 12oz bag. Subscribers save 20% vs. single-purchase price."
+  key_features:
+    - Single-origin beans from direct-trade farm relationships
+    - Roasted within 48 hours of shipping
+    - Personalized taste profile matching
+    - Flexible delivery (every 1, 2, or 4 weeks)
+    - Cancel anytime with no fees
+    - Free shipping on all orders
+  differentiators:
+    - Farm-to-doorstep within 72 hours (vs. competitors' 1-2 week delays)
+    - 47 farms across 12 countries in current rotation
+    - Real farm origin stories with each shipment
+    - Taste profile algorithm refined over 50,000+ subscriber preferences
+
+campaign:
+  objective: new_subscriber_acquisition
+  goal_new_subscribers: 300
+  flight_months: 1
+  geography: "United States"
+  excluded_geographies: []
+  seasonality_notes: >
+    Running in spring — messaging around fresh starts, morning routines, productivity season.
+    Avoid winter/cozy messaging. Competitor Joyride running heavy Meta spend right now.
+
+target_customer_hypothesis:
+  primary: >
+    Millennial and Gen Z professionals (25-40) who care about food quality and ethical sourcing
+    but feel like they don't have time to be coffee nerds. They buy specialty coffee at cafes
+    but feel their home setup is a compromise. They'd love a solution that handles the curation
+    for them.
+  secondary: >
+    Remote workers (any age) who've replaced their commute-coffee-shop ritual with home brewing
+    and are willing to invest in making it better. They're already buying decent beans but
+    shopping around or defaulting to Whole Foods.
+  tertiary: >
+    Gifters — people shopping for a coffee-loving partner, parent, or friend for an occasion.
+    Less price-sensitive. Respond to gift presentation and story.
+
+competitive_context:
+  main_competitors:
+    - name: "Trade Coffee"
+      strengths: "Strong brand, broad roaster network, good onboarding"
+      weaknesses: "Overwhelming choice, less personalized, slower shipping"
+    - name: "Atlas Coffee Club"
+      strengths: "Origin-story focus, travel theme, good pricing"
+      weaknesses: "More commodity feel, less fresh, weaker personalization"
+    - name: "Onyx Coffee Lab"
+      strengths: "Premium quality, cult following, exceptional taste"
+      weaknesses: "Expensive, limited selection, not personalized"
+  our_advantage: "Speed + personalization. Freshest beans + best taste matching. Fastest farm-to-door."
+
+past_campaign_notes:
+  what_worked: >
+    Ads featuring real farm photos (not stock) significantly outperformed.
+    "72 hours from roast to your door" specific claim was a strong differentiator.
+    Morning routine lifestyle content performed well on Meta.
+  what_didnt: >
+    Generic "premium coffee" messaging blends in. Coffee shop comparison ads felt defensive.
+    Discount-led offers attracted low-LTV customers who churned quickly.
+  creative_direction: >
+    Lean into the farm story and freshness angle. Real people, real farms, real mornings.
+    Avoid discount positioning — this is a quality brand.

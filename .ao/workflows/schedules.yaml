@@ -1,0 +1,6 @@
+schedules:
+  - id: campaign-monday
+    cron: "0 10 * * 1"
+    workflow_ref: run-campaign
+    enabled: true
+    description: "Weekly Monday 10 AM — new campaign generation cycle"

@@ -1,0 +1,36 @@
+default_workflow_ref: run-campaign
+
+workflows:
+  - id: run-campaign
+    name: "Full Ad Campaign Pipeline"
+    description: >
+      End-to-end campaign pipeline: audience research → creative brief → copy generation →
+      creative review (with rework loop) → media planning → package assembly → launch checklist.
+    phases:
+      - audience-research
+      - creative-brief
+      - generate-copy
+      - creative-review:
+          on_verdict:
+            rework:
+              target: generate-copy
+          max_rework_attempts: 3
+      - media-plan
+      - compile-package
+      - launch-checklist
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: quick-brief
+    name: "Quick Creative Brief"
+    description: >
+      Strategy-only pipeline for rapid positioning work: audience research → creative brief.
+      Useful for testing positioning before committing to full creative production.
+    phases:
+      - audience-research
+      - creative-brief

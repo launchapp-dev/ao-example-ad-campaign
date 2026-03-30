@@ -1,0 +1,207 @@
+phases:
+  audience-research:
+    mode: agent
+    agent: audience-researcher
+    directive: |
+      Read sample-input/product-brief.yaml to understand the product, brand, and campaign goals.
+
+      Research the target audience for this campaign:
+      1. Identify 3-5 distinct audience personas with full demographic and psychographic profiles
+      2. Research competitor brands — find at least 3 competitors and analyze their ad messaging,
+         channel mix, and positioning angles
+      3. Identify trending messaging hooks and cultural moments relevant to this vertical
+      4. Map each audience segment to their preferred ad channels
+      5. Identify whitespace opportunities the campaign can own
+
+      Write your complete findings to output/audience-report.md. Follow this structure:
+      - Executive Summary (3-5 key insights)
+      - Audience Personas (one section per persona)
+      - Competitor Landscape
+      - Messaging Opportunities
+      - Channel Recommendations
+      - Key Insights for Creative Strategy
+
+      Be thorough. This report feeds all downstream creative and media work.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  creative-brief:
+    mode: agent
+    agent: strategist
+    directive: |
+      Read output/audience-report.md and config/brand-guidelines.yaml.
+
+      Use sequential-thinking to develop the strategic rationale before writing.
+
+      Synthesize the audience research into a complete creative brief:
+      1. Craft a one-sentence positioning statement
+      2. Define the single most important message
+      3. Develop tailored key messages for each audience segment from the report
+      4. Define tone and voice direction with examples
+      5. Select the channel mix and define each channel's role in the funnel
+      6. Propose 2-3 creative territories (thematic directions)
+      7. Define what to avoid
+      8. Set success criteria for the creative work
+
+      Write the complete brief to output/creative-brief.md.
+      Use templates/creative-brief-template.md as your structure.
+
+      This brief must be precise enough that a copywriter can execute without further
+      strategic guidance. No ambiguity.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  generate-copy:
+    mode: agent
+    agent: copywriter
+    directive: |
+      Read these files before writing:
+      - output/creative-brief.md (strategy and direction)
+      - config/channel-specs.yaml (character limits and format requirements)
+      - config/brand-guidelines.yaml (brand voice and rules)
+      - output/review-feedback.md (if it exists — incorporate all feedback)
+
+      Generate all ad copy variants for this campaign:
+
+      For each channel defined in config/channel-specs.yaml:
+        For each audience segment from the creative brief:
+          Write at least 2 meaningfully different variants with:
+          - Headline(s) — within character limits, A/B testable
+          - Body copy — channel-appropriate length
+          - CTA — specific and action-oriented
+
+      Also generate image prompts:
+        For each major creative (one per channel × territory combination):
+          Write a detailed AI image generation prompt for DALL-E / Midjourney / Stable Diffusion
+
+      Write output/copy-variants.yaml — structured YAML:
+        channels:
+          <channel-name>:
+            segments:
+              <segment-name>:
+                variants:
+                  - id: <unique-id>
+                    headline: "..."
+                    body: "..."
+                    cta: "..."
+                    placement: "..."
+
+      Write output/image-prompts.md — organized by channel with clear headers.
+
+      Double-check every headline/body fits within the character limits in channel-specs.yaml.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  creative-review:
+    mode: agent
+    agent: creative-director
+    directive: |
+      Review all creative work produced by the copywriter.
+
+      Read these files:
+      - output/creative-brief.md — the strategy this work must deliver against
+      - config/brand-guidelines.yaml — brand standards and do's/don'ts
+      - output/copy-variants.yaml — all copy variants to review
+
+      Evaluate each variant for:
+      1. Strategic alignment — does it deliver the core message from the brief?
+      2. Brand voice — does it sound right for this brand?
+      3. Channel fit — is it appropriate for the placement?
+      4. Emotional impact — will it stop someone mid-scroll?
+      5. Conversion potential — does the CTA drive action?
+      6. A/B testability — are the variants genuinely different enough to learn from?
+
+      If reworking: write specific feedback to output/review-feedback.md.
+        - List exactly which variants have issues
+        - Explain what's wrong and how to fix it
+        - Identify what's working well (preserve it)
+
+      Output your verdict as a JSON decision object on the FINAL line of your response:
+      {"verdict": "advance", "reasoning": "Brief explanation of decision"}
+      or
+      {"verdict": "rework", "reasoning": "Brief explanation, details in review-feedback.md"}
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  media-plan:
+    mode: agent
+    agent: media-planner
+    directive: |
+      Read these files:
+      - output/copy-variants.yaml — all approved creative variants
+      - output/audience-report.md — audience sizes and channel preferences
+      - config/budget-params.yaml — total budget, channel constraints, CPM benchmarks
+
+      Use sequential-thinking to work through budget allocation optimization.
+
+      Produce the complete media plan:
+
+      1. Channel allocation — how to split the budget with strategic rationale
+      2. Audience-to-channel mapping — which segments on which channels
+      3. Creative-to-placement mapping — which variants go where
+      4. A/B test matrix — for each test:
+           hypothesis: "We believe X will outperform Y because Z"
+           variant_a: <copy variant id>
+           variant_b: <copy variant id>
+           primary_metric: <CTR | CPA | ROAS>
+           minimum_sample_size: <n>
+           estimated_duration: <days>
+      5. Performance forecasts per channel:
+           impressions, clicks, estimated_ctr, estimated_conversions, estimated_cpa, estimated_roas
+      6. Budget pacing recommendations
+
+      Write output/media-plan.yaml — complete structured media plan.
+      Write output/ab-test-matrix.yaml — detailed A/B test design document.
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  compile-package:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/compile-package.sh"]
+      cwd_mode: project_root
+      timeout_secs: 60
+    directive: |
+      Assemble all campaign outputs into a clean, deliverable campaign package.
+
+  launch-checklist:
+    mode: agent
+    agent: launch-coordinator
+    directive: |
+      Review the complete campaign package assembled in output/campaign-package/.
+      Also read output/media-plan.yaml and output/ab-test-matrix.yaml for operational details.
+
+      Generate the full launch documentation in output/launch-checklist.md:
+
+      1. Pre-launch checklist with checkboxes (- [ ] items):
+         - Creative assets (all variants produced and spec-checked)
+         - Targeting setup (audiences configured in ad platforms)
+         - Campaign structure (campaigns, ad sets, ads created correctly)
+         - Budget and bidding (budgets set, bid strategies configured)
+         - Tracking (pixels fired, UTM parameters added, conversions configured)
+         - Approvals (legal review, brand approval, compliance check)
+         - Platform review timelines (Google: 1 business day, Meta: 24-48h, etc.)
+         - Staging review (confirm everything looks correct in platform preview)
+
+      2. Campaign timeline — a table showing T-minus days to launch with tasks and owners
+
+      3. Launch day runsheet — hour-by-hour for launch day
+
+      4. Post-launch monitoring plan:
+         - First 24 hours: what to watch, check-in frequency
+         - 48-hour review: optimization triggers (when to pause / reallocate)
+         - Week 1 milestones: what success looks like
+         - Alert thresholds: CPAs, spend pacing, CTR minimums
+
+      Make this document comprehensive enough to hand off to a media buyer.
+    capabilities:
+      mutates_state: true
+      writes_files: true
